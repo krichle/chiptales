@@ -101,3 +101,37 @@ func TestIdentityIsConsistent(t *testing.T) {
 		}
 	}
 }
+
+// Release is stated in the user guide and compared with the release tag, so
+// it must look like a tag.
+func TestReleaseIsATagVersion(t *testing.T) {
+	for _, c := range []struct {
+		v  string
+		ok bool
+	}{
+		{Release, true},
+		{"v1.0.0", true},
+		{"v0.1.0-beta.1", true},
+		{"1.0.0", false},
+		{"dev", false},
+		{"v1.0", false},
+	} {
+		if got := isTagVersion(c.v); got != c.ok {
+			t.Errorf("isTagVersion(%q) = %v, want %v", c.v, got, c.ok)
+		}
+	}
+}
+
+func isTagVersion(v string) bool {
+	core, _, _ := strings.Cut(strings.TrimPrefix(v, "v"), "-")
+	parts := strings.Split(core, ".")
+	if !strings.HasPrefix(v, "v") || len(parts) != 3 {
+		return false
+	}
+	for _, p := range parts {
+		if p == "" || strings.Trim(p, "0123456789") != "" {
+			return false
+		}
+	}
+	return true
+}

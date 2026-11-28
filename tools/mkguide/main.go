@@ -32,27 +32,25 @@ var template string
 
 // labels are the fixed texts of the cover, contents and back cover.
 type labels struct {
-	userGuide, version, contents, tagline, describes, describesDev, licences string
+	userGuide, version, contents, tagline, describes, licences string
 }
 
 var languages = map[string]labels{
 	"en": {
-		userGuide:    "User guide",
-		version:      "Version %s",
-		contents:     "Contents",
-		tagline:      "What your card has been trying to tell you.",
-		describes:    "This guide describes chiptales %s.",
-		describesDev: "This guide describes the development version of chiptales.",
-		licences:     "Code: MIT License · Documentation: CC BY 4.0 · Name and logo: all rights reserved",
+		userGuide: "User guide",
+		version:   "Version %s",
+		contents:  "Contents",
+		tagline:   "What your card has been trying to tell you.",
+		describes: "This guide describes chiptales %s.",
+		licences:  "Code: MIT License · Documentation: CC BY 4.0 · Name and logo: all rights reserved",
 	},
 	"cs": {
-		userGuide:    "Uživatelská příručka",
-		version:      "Verze %s",
-		contents:     "Obsah",
-		tagline:      "Co vám vaše karta celou dobu chtěla říct.",
-		describes:    "Tento návod popisuje chiptales %s.",
-		describesDev: "Tento návod popisuje vývojovou verzi chiptales.",
-		licences:     "Kód: MIT · Dokumentace: CC BY 4.0 · Název a logo: všechna práva vyhrazena",
+		userGuide: "Uživatelská příručka",
+		version:   "Verze %s",
+		contents:  "Obsah",
+		tagline:   "Co vám vaše karta celou dobu chtěla říct.",
+		describes: "Tento návod popisuje chiptales %s.",
+		licences:  "Kód: MIT · Dokumentace: CC BY 4.0 · Název a logo: všechna práva vyhrazena",
 	},
 }
 
@@ -102,7 +100,7 @@ func run(in, out, lang, typst, keep string, check bool) error {
 		return nil
 	}
 
-	doc, err := typstDocument(parse(updated), examples, lang, l, about.Version())
+	doc, err := typstDocument(parse(updated), examples, lang, l, about.Release)
 	if err != nil {
 		return err
 	}
@@ -170,9 +168,6 @@ func typstDocument(blocks []block, examples []example, lang string, l labels, ve
 		return "", fmt.Errorf("the guide needs a paragraph before the first chapter for the cover")
 	}
 	describes := fmt.Sprintf(l.describes, version)
-	if version == "dev" {
-		describes = l.describesDev
-	}
 	notes := append([]string{inline(describes)}, front[1:]...)
 
 	var b strings.Builder

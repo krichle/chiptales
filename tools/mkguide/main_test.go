@@ -150,13 +150,13 @@ func TestUpdateExamples(t *testing.T) {
 func TestTypstDocument(t *testing.T) {
 	md := "# Guide\n\nCover text.\n\nNote text.\n\n## 1. First\n\n### Section\n\nBody.\n\n```\nchiptales version\n```\n\n*Caption.*\n\n" +
 		"> **Careful.** text\n\n| A | B |\n|---|---|\n| 1 | 2 |\n"
-	doc, err := typstDocument(parse(md), nil, "en", languages["en"], "dev")
+	doc, err := typstDocument(parse(md), nil, "en", languages["en"], "v1.2.3")
 	if err != nil {
 		t.Fatal(err)
 	}
 	for _, want := range []string{
 		`title: "Guide"`, "description: [Cover text.]",
-		"notes: [This guide describes the development version of chiptales.\n\nNote text.]",
+		"notes: [This guide describes chiptales v1.2.3.\n\nNote text.]", `version: "Version v1.2.3"`,
 		"\n= First\n", "\n== Section\n", `(t: "PS>`, "#caption[Caption.]",
 		"#note[#strong[Careful.]; text]", "#guidetable((auto, 1fr), ([A], [B],), (([1], [2],),))",
 	} {
@@ -164,7 +164,7 @@ func TestTypstDocument(t *testing.T) {
 			t.Errorf("document lacks %q:\n%s", want, doc)
 		}
 	}
-	if _, err := typstDocument(parse("# Only a title\n\n## 1. X\n"), nil, "en", languages["en"], "dev"); err == nil {
+	if _, err := typstDocument(parse("# Only a title\n\n## 1. X\n"), nil, "en", languages["en"], "v1.2.3"); err == nil {
 		t.Error("a guide without a cover paragraph must fail")
 	}
 }

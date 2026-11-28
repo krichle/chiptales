@@ -24,6 +24,11 @@ const (
 	Copyright = "Copyright (c) " + Year + " " + Author
 )
 
+// Release is the newest released version. The user guide states it, so the
+// committed PDF names a real version instead of "dev". Raise it before
+// tagging a release: the release workflow stops when the tag differs.
+const Release = "v1.0.0"
+
 // Set at build time, e.g.
 // go build -ldflags "-X github.com/krichle/chiptales/internal/about.version=v0.1.0"
 var (

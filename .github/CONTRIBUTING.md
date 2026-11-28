@@ -58,15 +58,18 @@ not accepted. Materials follow [docs/brand.md](../docs/brand.md).
 
 ## Releases
 
-1. Make sure that CI passes.
-2. Tag the commit and push the tag:
+1. Set `Release` in `internal/about/about.go` to the new version (`v1.2.3`),
+   run `go run ./tools/mkguide` so that the user guide states it, and commit
+   both. The Release workflow stops when the tag differs from `Release`.
+2. Make sure that CI passes.
+3. Tag the commit and push the tag:
 
    ```
    git tag v1.2.3
    git push origin v1.2.3
    ```
 
-3. The Release workflow (`.github/workflows/release.yml`) builds the
+4. The Release workflow (`.github/workflows/release.yml`) builds the
    installers and archives for Windows, macOS and Linux and publishes the
    release with generated notes and `SHA256SUMS`. A tag with a suffix, such
    as `v0.1.0-beta.1`, is published as a pre-release.
