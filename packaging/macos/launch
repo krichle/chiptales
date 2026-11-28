@@ -1,0 +1,4 @@
+#!/bin/sh
+# The executable of chiptales.app. chiptales is a terminal program, so the
+# app opens it in a new Terminal window and quits.
+exec /usr/bin/open -a Terminal "$(dirname "$0")/../Resources/chiptales.command"

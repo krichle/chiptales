@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=chiptales
+GenericName=Chip card decoder
+Comment=Read-only chip card decoder
+Exec=env CHIPTALES_WINDOW=1 chiptales
+Icon=chiptales
+Terminal=true
+Categories=Utility;ConsoleOnly;
+Keywords=chip;card;smart card;PC/SC;payment;EMV;

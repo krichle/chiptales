@@ -1,0 +1,39 @@
+ === ===   chiptales dev
+ ### ###   Read-only chip card decoder
+ === ===   github.com/krichle/chiptales
+
+Usage: chiptales <command> [arguments] [flags]
+
+Commands:
+  show <export.xml>        whole card tree with decoded values and explanations
+  summary <export.xml>     one screen: brand, type, card number, expiry, holder, limits
+  log <export.xml>         transaction log as a table
+  browse <export.xml>      interactive tree (arrows, Enter, / to search, q to quit)
+  read                     read the payment card in a PC/SC card reader
+  readers                  list the connected card readers
+  hex ["<hex>"]            decode any TLV data (e.g. copied from Cardpeek's reader tab)
+  atr ["<hex>"]            explain an Answer To Reset
+  sw <SW1SW2>              meaning of a status word (e.g. 6A82, 63C2)
+  tag <tag>                explain a tag from the dictionary (e.g. 9F07)
+  tags [search]            list known tags, optionally filtered
+  licenses                 license of chiptales and its dependencies
+  version                  version, author and license
+  help [command]           this help, or help for one command
+
+Flags (before or after the command):
+  --redact     also hide name, IBAN, BIC and expiry (for sharing output)
+  --unmask     show the full card number (asks for confirmation)
+  --no-color   plain ASCII text without colours (also: NO_COLOR=1)
+  --ascii      ASCII characters instead of Unicode lines and symbols
+  --raw        show the hex value of every item
+  --logo=MODE  logo style: auto, sixel, blocks or ascii (also: CHIPTALES_LOGO)
+  -h, --help   help for a command
+
+Examples:
+  chiptales summary card.xml
+  chiptales show card.xml --raw
+  chiptales sw 63C2
+  chiptales hex "6F 1B 84 07 A0 00 00 00 03 10 10 A5 10 ..."
+
+Only use with cards you own. Everything runs offline.
+Copyright (c) 2026 Šimon Kotršál - MIT License - https://github.com/krichle/chiptales

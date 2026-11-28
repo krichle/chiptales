@@ -1,0 +1,33 @@
+# Local-only Czech documentation and project notes
+docs-cs/
+
+# Card exports and APDU traces must never be committed (real card data)
+*.xml
+*.trace
+*.log
+exports/
+!testdata/
+!testdata/**
+!packaging/macos/distribution.xml
+
+# Build output
+/chiptales
+/chiptales.exe
+/dist/
+/build/
+*.exe
+*.exe~
+*.test
+*.out
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

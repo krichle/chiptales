@@ -1,0 +1,378 @@
+ #  chiptales - show - visa-synthetic.xml - redacted
+--------------------------------------------------------------------------------
+
+ Source  Cardpeek export (Cardpeek 0.8.4)
+
+-- Answer To Reset (ATR) -------------------------------------------------------
+ ATR        3B6800000073C84013009000
+ Protocols  T=0  direct convention
+ full analysis: chiptales atr "3B6800000073C84013009000"
+
+-- Application Directory 1PAY.SYS.DDF01 ----------------------------------------
+Select response (FCI)
+`- 6F  File Control Information (FCI) Template  28 B
+   |- 84  Dedicated File (DF) Name  14 B
+   |     1PAY.SYS.DDF01
+   |     -> Payment System Environment: directory of contact payment
+   |     applications.
+   |     Name of the selected file. For a payment application it equals the AID.
+   `- A5  FCI Proprietary Template  10 B
+      |- 88  Short File Identifier (SFI)  1 B  1
+      |     Number of the directory file that lists the applications on the
+      |     card.
+      `- 5F2D  Language Preference  4 B
+            cs en
+            -> Preferred languages: Czech, English.
+            Up to four two-letter language codes (ISO 639-1) in the order the
+            cardholder prefers them on terminal screens.
+
+Record 1 of file SFI 1
+`- 70  Record Template  27 B
+   `- 61  Application Template  25 B
+      |- 4F  Application Identifier (AID)  7 B
+      |     A0000000031010
+      |     -> Visa Credit/Debit
+      |     Unique ID of a card application. The first 5 bytes (RID) name the
+      |     payment scheme, the rest says which product it is.
+      |- 50  Application Label  11 B  VISA CREDIT
+      |     Short name of the application that a terminal may show to the
+      |     cardholder, for example VISA DEBIT.
+      `- 87  Application Priority Indicator  1 B
+            1
+            -> Priority 1 (1 is highest).
+            Order in which applications should be offered, and whether the
+            cardholder must confirm the choice.
+
+-- Application A0000000031010 - Visa Credit/Debit ------------------------------
+Select response (FCI)
+`- 6F  File Control Information (FCI) Template  87 B
+   |- 84  Dedicated File (DF) Name  7 B  A0000000031010  -> Visa Credit/Debit
+   |     Name of the selected file. For a payment application it equals the AID.
+   `- A5  FCI Proprietary Template  76 B
+      |- 50  Application Label  11 B  VISA CREDIT
+      |     Short name of the application that a terminal may show to the
+      |     cardholder, for example VISA DEBIT.
+      |- 87  Application Priority Indicator  1 B
+      |     1
+      |     -> Priority 1 (1 is highest).
+      |     Order in which applications should be offered, and whether the
+      |     cardholder must confirm the choice.
+      |- 9F38  Processing Options Data Object List (PDOL)  24 B
+      |     9 objects, 33 bytes
+      |     -> Data the card asks the terminal to send.
+      |     9F66: Terminal Transaction Qualifiers (TTQ)  (4 bytes)
+      |     9F02: Amount, Authorised  (6 bytes)
+      |     9F03: Amount, Other  (6 bytes)
+      |     9F1A: Terminal Country Code  (2 bytes)
+      |     95: Terminal Verification Results (TVR)  (5 bytes)
+      |     5F2A: Transaction Currency Code  (2 bytes)
+      |     9A: Transaction Date  (3 bytes)
+      |     9C: Transaction Type  (1 byte)
+      |     9F37: Unpredictable Number  (4 bytes)
+      |     List of terminal data the card wants to receive with GET PROCESSING
+      |     OPTIONS.
+      |- 5F2D  Language Preference  4 B
+      |     cs en
+      |     -> Preferred languages: Czech, English.
+      |     Up to four two-letter language codes (ISO 639-1) in the order the
+      |     cardholder prefers them on terminal screens.
+      |- 9F11  Issuer Code Table Index  1 B  01
+      |     Which ISO 8859 character set to use for the Application Preferred
+      |     Name.
+      |- 9F12  Application Preferred Name  11 B  Visa Credit
+      |     Application name in the issuer's preferred character set, shown
+      |     instead of the label when the terminal supports it.
+      `- BF0C  FCI Issuer Discretionary Data  5 B
+         `- 9F4D  Log Entry  2 B
+               SFI 11, up to 10 records
+               -> The card keeps a transaction log.
+               Where the card keeps its transaction log: the SFI of the log file
+               and the maximum number of records.
+
+Processing options (GET PROCESSING OPTIONS)
+`- 77  Response Message Template Format 2  18 B
+   |- 82  Application Interchange Profile (AIP)  2 B
+   |     3900
+   |     -> Security and verification features the card supports. 4 of 9 listed
+   |     features set.
+   |     [ ] 1.7  Static data authentication (SDA) supported
+   |     [x] 1.6  Dynamic data authentication (DDA) supported
+   |     [x] 1.5  Cardholder verification supported
+   |     [x] 1.4  Terminal risk management must be performed
+   |     [ ] 1.3  Issuer authentication supported
+   |     [ ] 1.2  On-device cardholder verification supported (contactless)
+   |     [x] 1.1  Combined DDA / application cryptogram (CDA) supported
+   |     [ ] 2.8  Contactless: EMV mode supported (kernel specific)
+   |     [ ] 2.1  Relay resistance protocol supported (kernel specific)
+   |     Two bytes listing which security and verification features the card
+   |     supports.
+   `- 94  Application File Locator (AFL)  12 B
+         3 files, 6 records
+         -> Records the terminal reads after GET PROCESSING OPTIONS.
+         SFI 1: record 1  (0 used for offline authentication)
+         SFI 2: records 1-3  (1 used for offline authentication)
+         SFI 3: records 1-2  (0 used for offline authentication)
+         Tells the terminal which files (SFI) and records to read, and which of
+         them are covered by offline authentication.
+
+GET DATA
+|- 9F36  Application Transaction Counter (ATC)  2 B  66
+|     Counter the card increases with every transaction it starts.
+|- 9F13  Last Online ATC Register  2 B  64
+|     Value of the transaction counter at the last transaction that was approved
+|     online.
+|- 9F17  PIN Try Counter  1 B  3 attempts left
+|     How many wrong PIN attempts are left before the offline PIN is blocked.
+`- 9F4F  Log Format  25 B
+      9 objects, 45 bytes
+      -> Fields of each transaction log record, in this order.
+      9A: Transaction Date  (3 bytes)
+      9F21: Transaction Time  (3 bytes)
+      9F02: Amount, Authorised  (6 bytes)
+      9F03: Amount, Other  (6 bytes)
+      9F1A: Terminal Country Code  (2 bytes)
+      5F2A: Transaction Currency Code  (2 bytes)
+      9F4E: Merchant Name and Location  (20 bytes)
+      9C: Transaction Type  (1 byte)
+      9F36: Application Transaction Counter (ATC)  (2 bytes)
+      Describes the layout of each transaction log record as a list of tags and
+      lengths.
+
+Record 1 of file SFI 1
+`- 70  Record Template  57 B
+   |- 57  Track 2 Equivalent Data  19 B
+   |     4111 11** **** 1111  exp [redacted]  svc 201
+   |     PAN: 4111 11** **** 1111
+   |     Expiry: [redacted]
+   |     Service code: 201
+   |     Digit 1 = 2: can be used internationally, chip must be used where possible
+   |       (where the card can be used)
+   |     Digit 2 = 0: normal authorisation  (how transactions are authorised)
+   |     Digit 3 = 1: no restrictions  (allowed services and PIN)
+   |     Discretionary data: [hidden, 13 digits]  (always hidden)
+   |     Chip copy of magnetic stripe track 2: card number, separator D, expiry
+   |     YYMM, three-digit service code and issuer data. The issuer data part is
+   |     always hidden by chiptales.
+   |- 5F20  Cardholder Name  17 B  [redacted]  -> Hidden by --redact.
+   |     Name of the cardholder as stored on the chip, usually SURNAME/FIRST
+   |     NAME.
+   `- 9F1F  Track 1 Discretionary Data  13 B
+         [hidden, 13 bytes]
+         -> Issuer discretionary data is always hidden by chiptales.
+         Issuer-specific part of track 1. Always hidden by chiptales.
+
+Record 1 of file SFI 2
+`- 70  Record Template  133 B
+   |- 5A  Application PAN  8 B
+   |     4111 11** **** 1111
+   |     -> Card number; the check digit is valid.
+   |     The card number (Primary Account Number). chiptales masks it by
+   |     default.
+   |- 5F24  Application Expiration Date  3 B  [redacted]  -> Hidden by --redact.
+   |     Last day the application may be used (YYMMDD).
+   |- 5F25  Application Effective Date  3 B  2024-12-01
+   |     First day the application may be used (YYMMDD).
+   |- 5F28  Issuer Country Code  2 B  203  -> Czechia (CZ)
+   |     Country of the issuing bank as an ISO 3166 numeric code.
+   |- 5F34  PAN Sequence Number  1 B  01
+   |     Tells apart several cards that share the same card number, for example
+   |     a replacement card.
+   |- 5F30  Service Code  2 B  201
+   |     Digit 1 = 2: can be used internationally, chip must be used where possible
+   |       (where the card can be used)
+   |     Digit 2 = 0: normal authorisation  (how transactions are authorised)
+   |     Digit 3 = 1: no restrictions  (allowed services and PIN)
+   |     Three digits that say where the card can be used, how transactions are
+   |     authorised and whether a PIN is needed.
+   |- 9F07  Application Usage Control (AUC)  2 B
+   |     FF00
+   |     -> Where and for what the issuer allows the card to be used. 8 of 10
+   |     listed features set.
+   |     [x] 1.8  Cash withdrawals in the issuer's country
+   |     [x] 1.7  Cash withdrawals abroad
+   |     [x] 1.6  Purchases of goods in the issuer's country
+   |     [x] 1.5  Purchases of goods abroad
+   |     [x] 1.4  Payments for services in the issuer's country
+   |     [x] 1.3  Payments for services abroad
+   |     [x] 1.2  Use at ATMs
+   |     [x] 1.1  Use at terminals other than ATMs
+   |     [ ] 2.8  Cashback in the issuer's country
+   |     [ ] 2.7  Cashback abroad
+   |     Issuer restrictions: whether the card may be used for cash, goods,
+   |     services, at ATMs, at home or abroad, and for cashback.
+   |- 9F08  Application Version Number (card)  2 B  0096
+   |     Version of the payment scheme specification the card application
+   |     follows.
+   |- 9F0D  Issuer Action Code - Default  5 B
+   |     DC4000A800
+   |     -> If the terminal cannot reach the bank and any marked condition
+   |     occurs, the transaction is declined.
+   |     [x] 1.8  Offline data authentication was not performed
+   |     [x] 1.7  Static data authentication (SDA) failed
+   |     [x] 1.5  Card is on the terminal's exception (hot) list
+   |     [x] 1.4  Dynamic data authentication (DDA) failed
+   |     [x] 1.3  Combined DDA / cryptogram (CDA) failed
+   |     [x] 2.7  Application has expired
+   |     [x] 4.8  Amount is above the terminal floor limit
+   |     [x] 4.6  Upper limit of consecutive offline transactions exceeded
+   |     [x] 4.4  Merchant forced the transaction online
+   |     [ ] 20 other conditions not set (--raw lists them)
+   |     TVR conditions on which the card should be declined when the terminal
+   |     cannot go online.
+   |- 9F0E  Issuer Action Code - Denial  5 B
+   |     0010000000
+   |     -> If any marked condition occurs, the transaction is declined offline
+   |     without asking the bank.
+   |     [x] 2.5  Requested service is not allowed for this card
+   |     [ ] 28 other conditions not set (--raw lists them)
+   |     TVR conditions on which the transaction must be declined offline
+   |     without asking the bank.
+   |- 9F0F  Issuer Action Code - Online  5 B
+   |     DC4004F800
+   |     -> If any marked condition occurs, the transaction is sent online to
+   |     the bank for approval.
+   |     [x] 1.8  Offline data authentication was not performed
+   |     [x] 1.7  Static data authentication (SDA) failed
+   |     [x] 1.5  Card is on the terminal's exception (hot) list
+   |     [x] 1.4  Dynamic data authentication (DDA) failed
+   |     [x] 1.3  Combined DDA / cryptogram (CDA) failed
+   |     [x] 2.7  Application has expired
+   |     [x] 3.3  Online PIN was entered
+   |     [x] 4.8  Amount is above the terminal floor limit
+   |     [x] 4.7  Lower limit of consecutive offline transactions exceeded
+   |     [x] 4.6  Upper limit of consecutive offline transactions exceeded
+   |     [x] 4.5  Transaction randomly selected to go online
+   |     [x] 4.4  Merchant forced the transaction online
+   |     [ ] 17 other conditions not set (--raw lists them)
+   |     TVR conditions on which the transaction must be sent online to the bank
+   |     for approval.
+   |- 8E  Cardholder Verification Method (CVM) List  14 B
+   |     3 rules
+   |     -> Rules are tried from top to bottom.
+   |     Amount X: 0.00 CZK
+   |     Amount Y: 0.00 CZK
+   |     Rule 1: Enciphered PIN checked online
+   |       (if the terminal supports this method; if it fails: try the next rule)
+   |     Rule 2: Signature (paper)
+   |       (if the terminal supports this method; if it fails: verification fails)
+   |     Rule 3: No verification required
+   |       (always; if it fails: verification fails)
+   |     Ordered rules that tell the terminal how to verify the cardholder (PIN,
+   |     signature, nothing) and under which conditions.
+   |- 9F42  Application Currency Code  2 B
+   |     203
+   |     -> Czech Koruna (CZK), 2 decimal places
+   |     Currency of the card account as an ISO 4217 numeric code. Amounts in
+   |     the CVM List use it.
+   |- 9F44  Application Currency Exponent  1 B
+   |     2
+   |     -> Amounts in the application currency have 2 decimal places.
+   |     Number of decimal places for amounts in the application currency.
+   |- 5F53  International Bank Account Number (IBAN)  24 B
+   |     [redacted]
+   |     -> Hidden by --redact.
+   |     Bank account number linked to the card, in IBAN format.
+   `- 5F54  Bank Identifier Code (BIC)  8 B  [redacted]  -> Hidden by --redact.
+         SWIFT/BIC code of the bank that holds the linked account.
+
+Record 2 of file SFI 2
+`- 70  Record Template  66 B
+   |- 8C  Card Risk Management Data Object List 1 (CDOL1)  33 B
+   |     12 objects, 43 bytes
+   |     -> Data the card asks the terminal to send.
+   |     9F02: Amount, Authorised  (6 bytes)
+   |     9F03: Amount, Other  (6 bytes)
+   |     9F1A: Terminal Country Code  (2 bytes)
+   |     95: Terminal Verification Results (TVR)  (5 bytes)
+   |     5F2A: Transaction Currency Code  (2 bytes)
+   |     9A: Transaction Date  (3 bytes)
+   |     9C: Transaction Type  (1 byte)
+   |     9F37: Unpredictable Number  (4 bytes)
+   |     9F35: Terminal Type  (1 byte)
+   |     9F45: Data Authentication Code  (2 bytes)
+   |     9F4C: ICC Dynamic Number  (8 bytes)
+   |     9F34: Cardholder Verification Method (CVM) Results  (3 bytes)
+   |     List of terminal data the card wants to receive with the first GENERATE
+   |     AC command.
+   |- 8D  Card Risk Management Data Object List 2 (CDOL2)  23 B
+   |     9 objects, 31 bytes
+   |     -> Data the card asks the terminal to send.
+   |     8A: Authorisation Response Code  (2 bytes)
+   |     9F02: Amount, Authorised  (6 bytes)
+   |     9F03: Amount, Other  (6 bytes)
+   |     9F1A: Terminal Country Code  (2 bytes)
+   |     95: Terminal Verification Results (TVR)  (5 bytes)
+   |     5F2A: Transaction Currency Code  (2 bytes)
+   |     9A: Transaction Date  (3 bytes)
+   |     9C: Transaction Type  (1 byte)
+   |     9F37: Unpredictable Number  (4 bytes)
+   |     List of terminal data the card wants to receive with the second
+   |     GENERATE AC command.
+   `- 9F49  Dynamic Data Authentication Data Object List (DDOL)  3 B
+         1 objects, 4 bytes
+         -> Data the card asks the terminal to send.
+         9F37: Unpredictable Number  (4 bytes)
+         List of terminal data the card wants to sign during dynamic data
+         authentication.
+
+Record 3 of file SFI 2
+`- 70  Record Template  45 B
+   |- 8F  Certification Authority Public Key Index  1 B  09
+   |     Says which payment scheme root key the terminal must use to check the
+   |     card's certificates.
+   |- 9F32  Issuer Public Key Exponent  1 B  3
+   |     Exponent of the issuer RSA public key, usually 3 or 65537.
+   `- 92  Issuer Public Key Remainder  36 B
+         36 bytes
+         -> Cryptographic data for offline authentication.
+         Part of the issuer key that did not fit into the certificate.
+
+Record 1 of file SFI 3
+`- 70  Record Template  140 B
+   |- 9F46  ICC Public Key Certificate  128 B
+   |     128 bytes
+   |     -> Cryptographic data for offline authentication.
+   |     Card key signed by the issuer, used for dynamic offline authentication
+   |     (DDA, CDA).
+   |- 9F47  ICC Public Key Exponent  1 B  3
+   |     Exponent of the card's RSA public key.
+   `- 9F4A  Static Data Authentication Tag List  1 B  1 tags
+         82: Application Interchange Profile (AIP)
+         Tags whose values are also covered by offline data authentication,
+         typically the AIP.
+
+Record 2 of file SFI 3
+`- 70  Record Template  162 B
+   |- 90  Issuer Public Key Certificate  144 B
+   |     144 bytes
+   |     -> Cryptographic data for offline authentication.
+   |     Issuer key signed by the payment scheme, used for offline data
+   |     authentication.
+   |- 9F69  Card Authentication Related Data  7 B  01000000000000
+   |     Data used for fast contactless offline authentication.
+   `- DF7F  unknown tag  2 B  CAFE
+         hex CAFE
+
+Transaction log
+   5 records  shown as a table by: chiptales log <file>
+`- 9F4F  Log Format  25 B
+      9 objects, 45 bytes
+      -> Fields of each transaction log record, in this order.
+      9A: Transaction Date  (3 bytes)
+      9F21: Transaction Time  (3 bytes)
+      9F02: Amount, Authorised  (6 bytes)
+      9F03: Amount, Other  (6 bytes)
+      9F1A: Terminal Country Code  (2 bytes)
+      5F2A: Transaction Currency Code  (2 bytes)
+      9F4E: Merchant Name and Location  (20 bytes)
+      9C: Transaction Type  (1 byte)
+      9F36: Application Transaction Counter (ATC)  (2 bytes)
+      Describes the layout of each transaction log record as a list of tags and
+      lengths.
+
+-- Unrecognised input ----------------------------------------------------------
+These parts of the input have no place in the card model. They are listed so
+nothing is dropped silently.
+ - vendor-note synthetic unknown node  in application A0000000031010
+     This node is intentionally unknown.
+

@@ -1,0 +1,55 @@
+ #  chiptales - summary - visa-synthetic.xml - redacted
+--------------------------------------------------------------------------------
+
+-- Card summary - A0000000031010 - Visa Credit/Debit ---------------------------
+ Brand           Visa  Visa Credit/Debit
+ Type            Credit  from application label
+ Card number     4111 11** **** 1111  masked; --unmask shows it in full
+ Security code   not stored on the chip  the CVV/CVC is only printed on the card
+ Expires         [redacted]
+ Valid from      2024-12-01
+ Cardholder      [redacted]
+ Application     Visa Credit - A0000000031010
+ Issuer country  Czechia (CZ)
+ Currency        Czech Koruna (CZK), 2 decimal places
+ Languages       Czech, English
+ PIN tries       3 attempts left
+ Transactions    66  last online at 64
+ Service code    201
+                 can be used internationally, chip must be used where possible;
+                 normal authorisation; no restrictions
+
+Allowed use (AUC 9F07)
+ [x] 1.8  Cash withdrawals in the issuer's country
+ [x] 1.7  Cash withdrawals abroad
+ [x] 1.6  Purchases of goods in the issuer's country
+ [x] 1.5  Purchases of goods abroad
+ [x] 1.4  Payments for services in the issuer's country
+ [x] 1.3  Payments for services abroad
+ [x] 1.2  Use at ATMs
+ [x] 1.1  Use at terminals other than ATMs
+ [ ] 2.8  Cashback in the issuer's country
+ [ ] 2.7  Cashback abroad
+
+Cardholder verification (CVM List 8E)
+ Amount X  0.00 CZK
+ Amount Y  0.00 CZK
+ Rule 1    Enciphered PIN checked online
+           if the terminal supports this method; if it fails: try the next rule
+ Rule 2    Signature (paper)
+           if the terminal supports this method; if it fails: verification fails
+ Rule 3    No verification required  always; if it fails: verification fails
+
+Security features (AIP 82)
+ [ ] 1.7  Static data authentication (SDA) supported
+ [x] 1.6  Dynamic data authentication (DDA) supported
+ [x] 1.5  Cardholder verification supported
+ [x] 1.4  Terminal risk management must be performed
+ [ ] 1.3  Issuer authentication supported
+ [ ] 1.2  On-device cardholder verification supported (contactless)
+ [x] 1.1  Combined DDA / application cryptogram (CDA) supported
+ [ ] 2.8  Contactless: EMV mode supported (kernel specific)
+ [ ] 2.1  Relay resistance protocol supported (kernel specific)
+
+ Transaction log  5 records  see: chiptales log <file>
+

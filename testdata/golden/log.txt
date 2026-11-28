@@ -1,0 +1,15 @@
+ #  chiptales - log - visa-synthetic.xml - PAN masked
+--------------------------------------------------------------------------------
+
+-- Transaction log - A0000000031010 - Visa Credit/Debit ------------------------
+  1  2026-10-28 14:02:11    349.00 CZK  Czechia  ATC 66
+     Purchase - SAMPLE GROCERY PRAHA
+  2  2026-10-25 09:15:40  1,200.00 CZK  Czechia  ATC 65
+     Cash withdrawal - SAMPLE BANK ATM
+  3  2026-10-20 18:47:03     12.50 EUR  Austria  ATC 64
+     Purchase - SAMPLE CAFE WIEN
+  4  2026-10-12 12:00:05     29.99 EUR  Germany  ATC 63
+     Purchase - SAMPLE BOOKS BERLIN
+  5  2026-10-03 08:01:02    150.00 CZK  Czechia  ATC 62
+     Purchase with cashback - SAMPLE FUEL BRNO
+

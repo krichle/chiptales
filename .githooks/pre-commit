@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refuses commits that contain something that looks like a real card number.
+# Enable once per clone with: git config core.hooksPath .githooks
+exec go run ./tools/pancheck

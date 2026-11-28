@@ -1,0 +1,154 @@
+name: Release
+
+# A tag v1.2.3 builds the installers for Windows, macOS and Linux and
+# publishes them as a GitHub release. Started by hand (Actions, Run
+# workflow), it only builds them as artifacts, for testing. The file names
+# carry no version, so that the links to releases/latest/download/<file> in
+# the README always give the newest release.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  NFPM_VERSION: v2.48.0
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Version
+        run: sh .github/release-version.sh >> "$GITHUB_ENV"
+      # Windows reads card readers without cgo, so both architectures are
+      # built here.
+      - name: Build
+        run: |
+          go run ./tools/brand -version "$VERSION"
+          for arch in amd64 arm64; do
+            GOARCH=$arch CGO_ENABLED=0 go build -trimpath -ldflags "$LDFLAGS" -o "dist/windows/chiptales-$arch.exe" .
+          done
+      - name: Installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc /Qp "/DVersion=$env:FILE_VERSION" packaging\windows\chiptales.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      # The same files as the installer puts in the program folder, as .txt
+      # so that they open with a double-click.
+      - name: Archives
+        run: |
+          for arch in amd64 arm64; do
+            pkg="dist/pkg-$arch"
+            mkdir -p "$pkg"
+            cp "dist/windows/chiptales-$arch.exe" "$pkg/chiptales.exe"
+            cp packaging/windows/README.txt docs/chiptales-user-guide.pdf "$pkg/"
+            for f in LICENSE legal/LICENSE-docs legal/THIRD_PARTY_NOTICES; do cp "$f" "$pkg/$(basename "$f").txt"; done
+            cp legal/TRADEMARKS.md "$pkg/TRADEMARKS.txt"
+            (cd "$pkg" && 7z a -bso0 "../chiptales-windows-$arch.zip" .)
+          done
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-windows
+          path: |
+            dist/*.exe
+            dist/*.zip
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Version
+        run: sh .github/release-version.sh >> "$GITHUB_ENV"
+      - name: Installer
+        run: sh packaging/macos/build.sh "$VERSION"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-macos
+          path: |
+            dist/*.pkg
+            dist/*.tar.gz
+
+  # Built on the oldest supported Ubuntu, so that the program runs on every
+  # distribution with the same or a newer C library.
+  linux:
+    strategy:
+      matrix:
+        include:
+          - arch: amd64
+            runner: ubuntu-22.04
+          - arch: arm64
+            runner: ubuntu-22.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Version
+        run: sh .github/release-version.sh >> "$GITHUB_ENV"
+      - name: Install pcsclite
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libpcsclite-dev
+      - name: Build
+        run: CGO_ENABLED=1 go build -trimpath -ldflags "$LDFLAGS" -o build/chiptales .
+      - name: Packages
+        env:
+          ARCH: ${{ matrix.arch }}
+        run: |
+          mkdir -p dist
+          for packager in deb rpm; do
+            VERSION="$FILE_VERSION" go run "github.com/goreleaser/nfpm/v2/cmd/nfpm@$NFPM_VERSION" \
+              package --config packaging/linux/nfpm.yaml --packager "$packager" --target "dist/chiptales-linux-$ARCH.$packager"
+          done
+          tar -czf "dist/chiptales-linux-$ARCH.tar.gz" -C build chiptales \
+            -C .. LICENSE legal/LICENSE-docs legal/TRADEMARKS.md legal/THIRD_PARTY_NOTICES README.md docs/chiptales-user-guide.pdf
+      # The installed program runs and uses pcsclite, so it reads card readers.
+      - name: The package installs and runs
+        run: |
+          sudo apt-get install -y -q ./dist/chiptales-linux-${{ matrix.arch }}.deb
+          chiptales version --no-color
+          ldd /usr/bin/chiptales | grep -q libpcsclite
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-linux-${{ matrix.arch }}
+          path: |
+            dist/*.deb
+            dist/*.rpm
+            dist/*.tar.gz
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows, macos, linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: cd dist && sha256sum * > SHA256SUMS
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A tag with a suffix (v0.1.0-beta.1) is published as a pre-release.
+        run: |
+          pre=
+          case "$GITHUB_REF_NAME" in *-*) pre=--prerelease ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --title "chiptales $GITHUB_REF_NAME" --generate-notes $pre

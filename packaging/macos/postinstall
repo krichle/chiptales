@@ -1,0 +1,5 @@
+#!/bin/sh
+# Makes chiptales a command in Terminal; /usr/local/bin is on the default PATH.
+mkdir -p /usr/local/bin
+ln -sf /Applications/chiptales.app/Contents/MacOS/chiptales /usr/local/bin/chiptales
+exit 0

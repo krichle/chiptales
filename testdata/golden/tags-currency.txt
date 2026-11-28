@@ -1,0 +1,12 @@
+ #  chiptales - tags - currency
+--------------------------------------------------------------------------------
+
+----------------------------------------------------
+ Tag   Name                           Found in      
+----------------------------------------------------
+ 5F2A  Transaction Currency Code      terminal, log 
+ 9F02  Amount, Authorised             terminal, log 
+ 9F42  Application Currency Code      record        
+ 9F44  Application Currency Exponent  record        
+----------------------------------------------------
+4 tags. Details: chiptales tag <tag>

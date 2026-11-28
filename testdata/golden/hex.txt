@@ -1,0 +1,20 @@
+ #  chiptales - hex - PAN masked
+--------------------------------------------------------------------------------
+
+-- TLV data (29 bytes) ---------------------------------------------------------
+`- 6F  File Control Information (FCI) Template  27 B
+   |- 84  Dedicated File (DF) Name  7 B  A0000000031010  -> Visa Credit/Debit
+   |     Name of the selected file. For a payment application it equals the AID.
+   `- A5  FCI Proprietary Template  16 B
+      |- 50  Application Label  11 B  VISA CREDIT
+      |     Short name of the application that a terminal may show to the
+      |     cardholder, for example VISA DEBIT.
+      `- 87  Application Priority Indicator  1 B
+            1
+            -> Priority 1 (1 is highest).
+            Order in which applications should be offered, and whether the
+            cardholder must confirm the choice.
+
+ Status word  9000
+ Kind         ok
+ Success.

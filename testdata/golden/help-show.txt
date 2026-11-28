@@ -1,0 +1,17 @@
+ === ===   chiptales dev
+ ### ###   Read-only chip card decoder
+ === ===   github.com/krichle/chiptales
+
+Usage: chiptales show <export.xml>
+
+Shows every data object of the card: tag, name, length, decoded value, what it means
+and a short description. Use - to read the export from standard input.
+
+Flags (before or after the command):
+  --redact     also hide name, IBAN, BIC and expiry (for sharing output)
+  --unmask     show the full card number (asks for confirmation)
+  --no-color   plain ASCII text without colours (also: NO_COLOR=1)
+  --ascii      ASCII characters instead of Unicode lines and symbols
+  --raw        show the hex value of every item
+  --logo=MODE  logo style: auto, sixel, blocks or ascii (also: CHIPTALES_LOGO)
+  -h, --help   help for a command

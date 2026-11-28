@@ -1,0 +1,9 @@
+chiptales is installed.
+
+Open chiptales from Applications or Launchpad: it starts in a Terminal window
+with the chiptales> prompt. In any Terminal window you can also type chiptales.
+
+Card readers work without further setup.
+
+To uninstall, move chiptales from Applications to the Bin and run in Terminal:
+sudo rm /usr/local/bin/chiptales

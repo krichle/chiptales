@@ -1,0 +1,8 @@
+ === ===   chiptales dev
+ ### ###   Read-only chip card decoder
+ === ===   github.com/krichle/chiptales
+
+ Version    dev
+ Copyright  (c) 2026 Šimon Kotršál
+ License    MIT  third-party licenses: chiptales licenses
+ Source     https://github.com/krichle/chiptales

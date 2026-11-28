@@ -1,0 +1,6 @@
+ #  chiptales - sw
+--------------------------------------------------------------------------------
+
+ Status word  63C2  matches 63CX
+ Kind         warning
+ Warning: verification failed, 2 tries left (or a counter with value 2).

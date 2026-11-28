@@ -1,0 +1,10 @@
+{
+  "note": "Known answer-to-reset values. Spaces are ignored; XX matches any byte.",
+  "atrs": [
+    {
+      "atr": "3B7E94000080 25D2031001005600000002 0200",
+      "name": "Czech national identity card (eOP)",
+      "note": "Contact interface of the electronic ID card issued in Czechia."
+    }
+  ]
+}

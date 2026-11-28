@@ -1,0 +1,5 @@
+ #  chiptales - hex - PAN masked
+--------------------------------------------------------------------------------
+
+! Input is a VERIFY command; the PIN block is always hidden.
+ Command  0020008008****************

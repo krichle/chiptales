@@ -1,0 +1,63 @@
+# Linux packages of chiptales (.deb and .rpm), built with nfpm by
+# .github/workflows/release.yml (see .github/CONTRIBUTING.md). VERSION (1.2.3) and
+# ARCH (amd64 or arm64) come from the environment, the program from
+# build/chiptales. The packages pull in the PC/SC service, so card readers
+# work right after the installation.
+name: chiptales
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+section: utils
+priority: optional
+maintainer: Šimon Kotršál
+vendor: Šimon Kotršál
+homepage: https://github.com/krichle/chiptales
+license: MIT
+description: |-
+  Read-only chip card decoder.
+  chiptales reads payment cards from a PC/SC card reader, or the XML file that
+  Cardpeek saves, and explains every item: the code, the value and what it
+  means. It works offline and never writes to a card.
+
+depends:
+  - pcscd
+  - libpcsclite1
+overrides:
+  rpm:
+    depends:
+      - pcsc-lite
+      - libpcsclite.so.1()(64bit)
+
+contents:
+  - src: build/chiptales
+    dst: /usr/bin/chiptales
+    file_info:
+      mode: 0755
+  - src: packaging/linux/chiptales.desktop
+    dst: /usr/share/applications/chiptales.desktop
+  - src: assets/brand/chiptales-icon.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/chiptales.svg
+  - src: assets/brand/chiptales-icon-16.png
+    dst: /usr/share/icons/hicolor/16x16/apps/chiptales.png
+  - src: assets/brand/chiptales-icon-32.png
+    dst: /usr/share/icons/hicolor/32x32/apps/chiptales.png
+  - src: assets/brand/chiptales-icon-64.png
+    dst: /usr/share/icons/hicolor/64x64/apps/chiptales.png
+  - src: assets/brand/chiptales-icon-128.png
+    dst: /usr/share/icons/hicolor/128x128/apps/chiptales.png
+  - src: assets/brand/chiptales-icon-256.png
+    dst: /usr/share/icons/hicolor/256x256/apps/chiptales.png
+  - src: assets/brand/chiptales-icon-512.png
+    dst: /usr/share/icons/hicolor/512x512/apps/chiptales.png
+  - src: LICENSE
+    dst: /usr/share/doc/chiptales/LICENSE
+  - src: legal/LICENSE-docs
+    dst: /usr/share/doc/chiptales/LICENSE-docs
+  - src: legal/TRADEMARKS.md
+    dst: /usr/share/doc/chiptales/TRADEMARKS.md
+  - src: legal/THIRD_PARTY_NOTICES
+    dst: /usr/share/doc/chiptales/THIRD_PARTY_NOTICES
+  - src: README.md
+    dst: /usr/share/doc/chiptales/README.md
+  - src: docs/chiptales-user-guide.pdf
+    dst: /usr/share/doc/chiptales/chiptales-user-guide.pdf

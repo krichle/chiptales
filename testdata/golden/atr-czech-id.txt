@@ -1,0 +1,20 @@
+ #  chiptales - atr
+--------------------------------------------------------------------------------
+
+-- Answer To Reset - 3B7E9400008025D20310010056000000020200 --------------------
+ TS         3B  direct convention
+ T0         7E  14 historical bytes; next: TA1 TB1 TC1
+ TA1        94  Fi=512 (max 5 MHz), Di=8: speed factor 64 clock cycles per bit
+ TB1        00  programming voltage (deprecated, normally 00)
+ TC1        00  extra guard time of 0 units
+ Protocols  T=0
+ TCK        none  not used when only T=0 is offered
+
+Historical bytes (14) - compact-TLV (category 80)
+ 8025D20310010056000000020200
+ Issuer identification number  D203100100
+                               national registration (D + 203 = Czechia)
+ Card issuer's data            000000020200
+
+ Known card  Czech national identity card (eOP)
+             Contact interface of the electronic ID card issued in Czechia.

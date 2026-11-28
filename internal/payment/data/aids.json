@@ -1,0 +1,43 @@
+{
+  "note": "Registered application identifiers. kind is debit, credit, prepaid or empty when the AID alone does not say.",
+  "aids": [
+    {"aid": "A0000000031010", "brand": "Visa", "product": "Visa Credit/Debit", "kind": ""},
+    {"aid": "A0000000032010", "brand": "Visa", "product": "Visa Electron", "kind": "debit"},
+    {"aid": "A0000000032020", "brand": "Visa", "product": "V PAY", "kind": "debit"},
+    {"aid": "A0000000033010", "brand": "Visa", "product": "Visa Interlink", "kind": "debit"},
+    {"aid": "A0000000038010", "brand": "Visa", "product": "Visa Plus (ATM)", "kind": ""},
+    {"aid": "A0000000038002", "brand": "Visa", "product": "Visa Dynamic Passcode Authentication", "kind": ""},
+    {"aid": "A0000000980840", "brand": "Visa", "product": "Visa US Common Debit", "kind": "debit"},
+    {"aid": "A0000000041010", "brand": "Mastercard", "product": "Mastercard Credit/Debit", "kind": ""},
+    {"aid": "A0000000042203", "brand": "Mastercard", "product": "Mastercard US Maestro", "kind": "debit"},
+    {"aid": "A0000000043060", "brand": "Mastercard", "product": "Maestro", "kind": "debit"},
+    {"aid": "A0000000046000", "brand": "Mastercard", "product": "Cirrus (ATM)", "kind": "debit"},
+    {"aid": "A0000000048002", "brand": "Mastercard", "product": "Mastercard Chip Authentication Program", "kind": ""},
+    {"aid": "A00000002501", "brand": "American Express", "product": "American Express", "kind": ""},
+    {"aid": "A0000001523010", "brand": "Discover", "product": "Discover / Diners Club", "kind": ""},
+    {"aid": "A0000001524010", "brand": "Discover", "product": "Discover US Common Debit", "kind": "debit"},
+    {"aid": "A0000000651010", "brand": "JCB", "product": "JCB", "kind": ""},
+    {"aid": "A000000333010101", "brand": "UnionPay", "product": "UnionPay Debit", "kind": "debit"},
+    {"aid": "A000000333010102", "brand": "UnionPay", "product": "UnionPay Credit", "kind": "credit"},
+    {"aid": "A000000333010103", "brand": "UnionPay", "product": "UnionPay Quasi-credit", "kind": "credit"},
+    {"aid": "A000000333010106", "brand": "UnionPay", "product": "UnionPay Electronic Cash", "kind": "prepaid"},
+    {"aid": "A0000002771010", "brand": "Interac", "product": "Interac Debit", "kind": "debit"},
+    {"aid": "A00000035910100280", "brand": "girocard", "product": "girocard", "kind": "debit"},
+    {"aid": "A0000006581010", "brand": "Mir", "product": "Mir Credit", "kind": "credit"},
+    {"aid": "A0000006582010", "brand": "Mir", "product": "Mir Debit", "kind": "debit"},
+    {"aid": "A0000002471001", "brand": "ICAO", "product": "ICAO eMRTD (electronic passport)", "kind": "", "category": "identity"},
+    {"aid": "A0000002472001", "brand": "ICAO", "product": "ICAO eMRTD (alternative)", "kind": "", "category": "identity"}
+  ],
+  "rids": [
+    {"rid": "A000000003", "brand": "Visa"},
+    {"rid": "A000000004", "brand": "Mastercard"},
+    {"rid": "A000000025", "brand": "American Express"},
+    {"rid": "A000000152", "brand": "Discover"},
+    {"rid": "A000000065", "brand": "JCB"},
+    {"rid": "A000000333", "brand": "UnionPay"},
+    {"rid": "A000000277", "brand": "Interac"},
+    {"rid": "A000000359", "brand": "girocard"},
+    {"rid": "A000000658", "brand": "Mir"},
+    {"rid": "A000000247", "brand": "ICAO"}
+  ]
+}

@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      # The card reader code is built with cgo on Linux and needs pcsclite.
+      - name: Install pcsclite
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libpcsclite-dev
+      - name: gofmt
+        run: |
+          unformatted="$(gofmt -l .)"
+          if [ -n "$unformatted" ]; then echo "Not formatted:"; echo "$unformatted"; exit 1; fi
+      - name: go vet
+        run: go vet ./...
+      - name: go test
+        run: go test ./...
+      - name: Third-party notices are up to date
+        run: go run ./tools/notices -check
+      - name: No card numbers in the repository
+        run: go run ./tools/pancheck -all
+      - name: Brand files and Windows resources are up to date
+        run: go run ./tools/brand -check
+      - name: Examples in the user guide are up to date
+        run: go run ./tools/mkguide -check
+
+  guide:
+    needs: test
+    runs-on: ubuntu-latest
+    env:
+      TYPST_VERSION: v0.15.1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Install pcsclite
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libpcsclite-dev
+      - name: Install Typst
+        run: |
+          curl -fsSL "https://github.com/typst/typst/releases/download/${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz" | tar -xJ
+          echo "$PWD/typst-x86_64-unknown-linux-musl" >> "$GITHUB_PATH"
+      # The fonts come from assets/fonts only, so the PDF must match the
+      # committed one byte for byte.
+      - name: Build the user guide
+        run: |
+          mkdir -p dist
+          go run ./tools/mkguide -out dist/chiptales-user-guide.pdf
+          if ! cmp -s dist/chiptales-user-guide.pdf docs/chiptales-user-guide.pdf; then
+            echo "docs/chiptales-user-guide.pdf differs from a fresh build; run go run ./tools/mkguide"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chiptales-user-guide
+          path: dist/chiptales-user-guide.pdf
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        goos: [windows, linux, darwin]
+        goarch: [amd64, arm64]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Build
+        env:
+          GOOS: ${{ matrix.goos }}
+          GOARCH: ${{ matrix.goarch }}
+          CGO_ENABLED: "0"
+        run: |
+          name=chiptales
+          if [ "$GOOS" = windows ]; then name=chiptales.exe; fi
+          # A release tag (v1.2.3) stamps its version, also into the Details
+          # tab of chiptales.exe; other builds are "dev".
+          version=dev
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version="$GITHUB_REF_NAME"; fi
+          if [ "$GOOS" = windows ]; then GOOS= GOARCH= go run ./tools/brand -version "$version"; fi
+          mkdir -p dist/pkg
+          go build -trimpath \
+            -ldflags "-s -w -X github.com/krichle/chiptales/internal/about.version=${version} -X github.com/krichle/chiptales/internal/about.commit=${GITHUB_SHA}" \
+            -o "dist/pkg/$name" .
+          cp LICENSE legal/LICENSE-docs legal/TRADEMARKS.md legal/THIRD_PARTY_NOTICES README.md docs/chiptales-user-guide.pdf dist/pkg/
+      - name: Archive
+        run: |
+          archive="chiptales-${{ matrix.goos }}-${{ matrix.goarch }}"
+          cd dist/pkg
+          if [ "${{ matrix.goos }}" = windows ]; then
+            zip -q "../$archive.zip" *
+          else
+            tar czf "../$archive.tar.gz" *
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: chiptales-${{ matrix.goos }}-${{ matrix.goarch }}
+          path: dist/chiptales-*

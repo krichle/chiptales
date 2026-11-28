@@ -1,0 +1,12 @@
+ #  chiptales - tag
+--------------------------------------------------------------------------------
+
+-- Tag 9F07 --------------------------------------------------------------------
+ Name       Application Usage Control (AUC)
+ Format     binary
+ Found in   record
+ Structure  primitive (holds a value)
+ Decoder    yes, chiptales explains its value
+
+Issuer restrictions: whether the card may be used for cash, goods, services,
+at ATMs, at home or abroad, and for cashback.
